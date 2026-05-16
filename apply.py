@@ -1,24 +1,12 @@
 """
 Module 7 Week A — Integration Task: Domain-Shift Analysis.
-
-Load a fine-tuned classifier from Hugging Face Hub and apply it to a corpus
-of tech / entertainment / digital-culture news articles. The model id is read
-from the environment (MODEL_HUB_ID), so the same code runs against your real
-model locally and a substitute public model in CI.
-
-The model you trained in Lab 7A is an app-review sentiment classifier
-(negative / neutral / positive). The news corpus is prose, not consumer
-reviews — the gap between the two is the domain shift you analyze.
-
-Reads label names from model.config.id2label — do NOT hard-code class names.
 """
 
 import os
 
-import numpy as np
 import pandas as pd
 import torch
-from dotenv import load_dotenv  # python-dotenv; provided in requirements.txt
+from dotenv import load_dotenv
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 
@@ -28,49 +16,80 @@ def load_classifier(model_hub_id: str):
 
     Returns (model, tokenizer).
     """
-    # TODO: AutoModelForSequenceClassification.from_pretrained(model_hub_id)
-    # TODO: AutoTokenizer.from_pretrained(model_hub_id)
-    # TODO: return both
-    raise NotImplementedError
+    model = AutoModelForSequenceClassification.from_pretrained(model_hub_id)
+    tokenizer = AutoTokenizer.from_pretrained(model_hub_id)
+
+    model.eval()
+
+    return model, tokenizer
 
 
 def predict(text: str, model, tokenizer):
     """
     Predict label and probability for a single string.
 
-    Read the label name from model.config.id2label — do not hard-code.
-
     Returns (predicted_label_name, predicted_probability).
     """
-    # TODO: tokenize text with truncation, max_length=128, return_tensors="pt"
-    # TODO: forward pass under torch.no_grad()
-    # TODO: softmax the logits along the last dim
-    # TODO: get argmax index and the probability at that index
-    # TODO: convert the index to a label name using model.config.id2label
-    # TODO: return (label_name, float(probability))
-    raise NotImplementedError
+    inputs = tokenizer(
+        str(text),
+        truncation=True,
+        max_length=128,
+        return_tensors="pt",
+    )
+
+    with torch.no_grad():
+        outputs = model(**inputs)
+
+    probabilities = torch.softmax(outputs.logits, dim=-1)
+
+    predicted_index = torch.argmax(probabilities, dim=-1).item()
+    predicted_probability = probabilities[0][predicted_index].item()
+
+    predicted_label = model.config.id2label[predicted_index]
+
+    return predicted_label, float(predicted_probability)
 
 
 def apply_to_corpus(csv_path: str, model_hub_id: str, output_path: str) -> None:
     """
-    Read corpus CSV (columns: article_id, text, category_keyword, source),
-    predict for every row using the `text` column as model input,
-    write predictions to output_path.
-
-    Output columns: article_id, text_excerpt, predicted_label, predicted_probability.
-    text_excerpt is the first 200 characters of the article text.
+    Read corpus CSV and write predictions.
     """
-    # TODO: load model and tokenizer once (do not re-load per row)
-    # TODO: read the CSV with pandas
-    # TODO: iterate over rows, calling predict() on the `text` column
-    # TODO: build a DataFrame with the four output columns
-    # TODO: write to output_path with index=False
-    raise NotImplementedError
+    model, tokenizer = load_classifier(model_hub_id)
+
+    df = pd.read_csv(csv_path)
+
+    rows = []
+
+    for _, row in df.iterrows():
+        text = row["text"]
+
+        predicted_label, predicted_probability = predict(text, model, tokenizer)
+
+        rows.append(
+            {
+                "article_id": row["article_id"],
+                "text_excerpt": str(text)[:200],
+                "predicted_label": predicted_label,
+                "predicted_probability": predicted_probability,
+            }
+        )
+
+    output_df = pd.DataFrame(
+        rows,
+        columns=[
+            "article_id",
+            "text_excerpt",
+            "predicted_label",
+            "predicted_probability",
+        ],
+    )
+
+    output_df.to_csv(output_path, index=False)
 
 
 def main() -> None:
     """Read env vars; orchestrate."""
-    load_dotenv()  # loads .env if present
+    load_dotenv()
 
     model_hub_id = os.environ.get("MODEL_HUB_ID")
     if not model_hub_id:

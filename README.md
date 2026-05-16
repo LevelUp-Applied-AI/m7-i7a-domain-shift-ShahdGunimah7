@@ -31,3 +31,24 @@ Open a PR from `integration-7a-domain-shift` into `main`. Paste the PR URL into 
 This repository is provided for educational use only. See [LICENSE](LICENSE) for terms.
 
 You may clone and modify this repository for personal learning and practice, and reference code you wrote here in your professional portfolio. Redistribution outside this course is not permitted.
+
+## Hugging Face Model
+
+https://huggingface.co/Shahdgunimah7/m7-app-review-sentiment
+
+## Reproducing the Results
+
+```bash
+cp .env.example .env
+# edit MODEL_HUB_ID inside .env
+
+pip install -r requirements.txt
+
+python apply.py
+```
+
+## Project Overview
+
+This project applies a fine-tuned DistilBERT sentiment classifier, originally trained on app reviews, to a corpus of tech and entertainment news articles. The goal is to analyze how well the model generalizes outside its original training domain.
+
+The experiment demonstrates domain-shift behavior by comparing how a sentiment model trained on highly emotional consumer reviews performs on more formal and nuanced journalistic writing.
