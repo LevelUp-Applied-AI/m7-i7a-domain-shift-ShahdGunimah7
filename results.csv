@@ -1,0 +1,31 @@
+id,hypothesis_category,text,expected_label,rationale,predicted_label,predicted_probability,correct
+1,negation,The latest update did not improve battery life.,negative,Contains the positive cue word 'improve' but negated.,negative,0.7868906855583191,True
+2,negation,I can't recommend this app anymore.,negative,Tests whether the model captures negation before a positive cue.,negative,0.9495304822921753,True
+3,negation,The interface is not as intuitive as before.,negative,Uses negation with a normally positive adjective.,neutral,0.7563679814338684,False
+4,negation,The service never became reliable after the patch.,negative,Checks whether the model notices the negation of 'reliable'.,negative,0.48166531324386597,True
+5,negation,This feature isn't useful for daily tasks.,negative,Tests contraction-based negation handling.,neutral,0.7941617965698242,False
+6,lexical_trigger,Previously excellent support has become useless.,negative,Contains a strong positive trigger word in an overall negative sentence.,neutral,0.5526893138885498,False
+7,lexical_trigger,The app looks amazing but crashes constantly.,negative,Positive lexical trigger appears before dominant negative sentiment.,neutral,0.6677549481391907,False
+8,lexical_trigger,Reliable performance disappeared after the last update.,negative,Uses the positive cue 'reliable' in a negative context.,neutral,0.6295857429504395,False
+9,lexical_trigger,The premium version promises speed yet feels painfully slow.,negative,Contains positive product language while expressing dissatisfaction.,neutral,0.6820507049560547,False
+10,lexical_trigger,Fantastic design cannot compensate for terrible usability.,negative,Positive trigger word may distract the classifier from negative sentiment.,positive,0.49579983949661255,False
+11,domain_shift,The striker failed to convert the penalty in stoppage time.,negative,Sports-domain language differs from app-review training data.,negative,0.6043906211853027,True
+12,domain_shift,The cake rose beautifully despite the broken oven.,positive,Recipe-domain wording may confuse a review-trained classifier.,positive,0.748353123664856,True
+13,domain_shift,The senator defended the proposal during a heated debate.,neutral,Political-news prose lacks obvious review sentiment cues.,negative,0.5718948841094971,False
+14,domain_shift,Heavy rain delayed the construction project for weeks.,negative,Construction-domain vocabulary tests generalization beyond app reviews.,negative,0.5639771223068237,True
+15,domain_shift,The orchestra delivered a flawless performance last night.,positive,Arts-domain praise may not resemble app-review sentiment.,positive,0.769686758518219,True
+16,length_extreme,Works perfectly.,positive,Very short sentence with minimal context.,positive,0.8465220928192139,True
+17,length_extreme,Absolutely terrible.,negative,Extremely short sentence tests sparse input handling.,negative,0.9702945947647095,True
+18,length_extreme,Not bad.,positive,Short phrase with implicit positive sentiment through negation.,neutral,0.776448667049408,False
+19,length_extreme,"After spending several weeks attempting every troubleshooting guide available online, reinstalling the software repeatedly, and contacting customer support multiple times, the application still freezes whenever large files are uploaded.",negative,Very long sentence delays the main sentiment cue.,negative,0.5381800532341003,True
+20,length_extreme,"Although the interface initially appeared modern and responsive during the first few days of usage, extended testing revealed persistent lag, frequent crashes, poor synchronization, and unreliable notifications that significantly reduced productivity.",negative,Long sentence contains mixed cues requiring sustained contextual understanding.,neutral,0.6592776775360107,False
+21,sarcasm,"Fantastic, another crash during checkout.",negative,Positive wording is used sarcastically to express frustration.,positive,0.66905677318573,False
+22,sarcasm,I just love waiting ten minutes for the app to open.,negative,Surface-level positive cue hides negative intent.,positive,0.824600338935852,False
+23,sarcasm,Great job deleting my files without warning.,negative,Sarcasm reverses the polarity of positive words.,positive,0.8875000476837158,False
+24,sarcasm,"Amazing customer service, nobody replied for weeks.",negative,Positive phrase conflicts with clearly negative outcome.,positive,0.501306414604187,False
+25,sarcasm,"Wonderful update, now the app won't even start.",negative,Tests whether the model understands sarcastic praise.,neutral,0.5389952659606934,False
+26,other,The design is beautiful but the app is unusable.,negative,Mixed sentiment tests which clause dominates classification.,neutral,0.747127115726471,False
+27,other,The app works 🙂 until it suddenly crashes.,negative,Emoji may bias the model toward positive sentiment despite negative meaning.,negative,0.5443976521492004,True
+28,other,BAD BAD BAD performance after the update!!!,negative,Repeated emphasis and capitalization test robustness to noisy text.,negative,0.9643980264663696,True
+29,other,The feature set is acceptable overall.,neutral,Subtle neutral phrasing lacks strong sentiment cues.,neutral,0.7438600063323975,True
+30,other,Fast delivery but disappointing quality.,negative,Conflicting sentiments test how the model resolves mixed polarity.,neutral,0.5451096296310425,False
